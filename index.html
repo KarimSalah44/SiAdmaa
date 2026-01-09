@@ -1,0 +1,2689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>مطعم سي عضمه | أطيب المشويات على الفحم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <style>
+        /* استيراد خط عربي */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        :root {
+            --primary: #8B0000;
+            --secondary: #D4A76A;
+            --dark: #2C1810;
+            --light: #FFF9F0;
+            --whatsapp: #25D366;
+            --success: #28a745;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            html {
+                font-size: 14px;
+            }
+        }
+        
+        body {
+            background-color: #fefefe;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+        
+        /* الرسوم المتحركة */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes slideInFromRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .fade-in-left {
+            animation: fadeInLeft 0.8s ease-out;
+        }
+        
+        .fade-in-right {
+            animation: fadeInRight 0.8s ease-out;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* تحسينات للجوال */
+        .touch-action {
+            touch-action: manipulation;
+        }
+        
+        /* عناصر كبيرة للجوال */
+        .mobile-friendly {
+            min-height: 44px;
+            min-width: 44px;
+        }
+        
+        /* الهيدر محسن */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-scrolled {
+            padding: 5px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            color: var(--primary);
+            font-size: 2.5rem;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* تحسين القائمة للجوال */
+        nav {
+            position: relative;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 8px 0;
+            position: relative;
+            display: block;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            right: 0;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        /* ===========================================
+           التعديل 1: تحريك زر القائمة في وضع الهاتف شمالاً
+           =========================================== */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 24px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+            position: absolute;
+            left: 20px; /* تحريك الزر شمالاً (في الواجهة العربية يمين) */
+            right: auto; /* إلغاء اليمين */
+        }
+        
+        .mobile-menu-btn span {
+            width: 100%;
+            height: 3px;
+            background-color: var(--dark);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        /* القائمة المتنقلة */
+.mobile-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: 100vh;
+    background: white;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+    transition: right 0.4s ease;
+    padding: 10px 20px 10px; /* تم التعديل من 70px إلى 50px */
+    overflow-y: auto;
+}
+        
+        .mobile-nav.active {
+            right: 0;
+            animation: slideInFromRight 0.4s ease;
+        }
+        
+        .mobile-nav-links {
+            list-style: none;
+        }
+        
+        /* ===========================================
+           التعديل 2: تقليل سماكة خط القائمة الجانبية
+           =========================================== */
+        .mobile-nav-links li {
+            margin-bottom: 15px;
+        }
+        
+        .mobile-nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 1.1rem; /* حجم أصغر قليلاً */
+            font-weight: 500 !important; /* تقليل السماكة من 700 إلى 500 */
+            display: block;
+            padding: 12px 15px;
+            border-radius: var(--radius-sm);
+            transition: all 0.3s;
+        }
+        
+        .mobile-nav-links a:hover, .mobile-nav-links a.active {
+            background-color: rgba(139, 0, 0, 0.1);
+            color: var(--primary);
+        }
+        
+        /* ===========================================
+           التعديل 3: تقليل المسافة فوق نص "مطعم سي عضمه" في القائمة
+           =========================================== */
+        .mobile-nav-header {
+            padding: 10px 20px 15px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .mobile-nav-header h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .mobile-nav-header p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* الهيرو محسن */
+        .hero {
+            background: linear-gradient(rgba(44, 24, 16, 0.9), rgba(44, 24, 16, 0.95)), url('https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 180px 20px 120px;
+            margin-bottom: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: radial-gradient(circle at 30% 50%, transparent 20%, rgba(0,0,0,0.4) 100%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(139, 0, 0, 0.3);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+        
+        .cta-button:focus:not(:active)::after {
+            animation: ripple 1s ease-out;
+        }
+        
+        @keyframes ripple {
+            0% { transform: scale(0, 0); opacity: 0.5; }
+            100% { transform: scale(20, 20); opacity: 0; }
+        }
+        
+        .cta-button:hover {
+            background-color: #a30000;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(139, 0, 0, 0.4);
+        }
+        
+        .cta-button:active {
+            transform: translateY(-2px);
+        }
+        
+        /* القسم العام */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 60px;
+            position: relative;
+            padding-bottom: 20px;
+            /* الخط الأحمر تحت العنوان بطول الكلمة فقط */
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 5px;
+            background: var(--primary); /* تغيير من gradient إلى خط أحمر صلب */
+            bottom: 0;
+            right: 0;
+            border-radius: 3px;
+        }
+        
+        /* قسم القائمة محسن */
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 12px 25px;
+            background-color: #f5f5f5;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.2);
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        @media (max-width: 480px) {
+            .menu-items {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+        
+        .menu-item {
+            background-color: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .menu-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .item-image {
+            height: 180px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .item-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.3) 100%);
+        }
+        
+        .item-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 1;
+        }
+        
+        .item-content {
+            padding: 20px;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .item-name {
+            font-size: 1.3rem;
+            color: var(--dark);
+            font-weight: 800;
+            flex: 1;
+        }
+        
+        .item-price {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 800;
+            margin-right: 10px;
+        }
+        
+        .item-desc {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        .item-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8f8f8;
+            border-radius: 50px;
+            padding: 5px;
+        }
+        
+        .quantity-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            font-size: 1.2rem;
+        }
+        
+        .quantity-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .quantity {
+            font-weight: 800;
+            min-width: 30px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        /* زر إضافة للسلة أصغر في الكمبيوتر */
+        @media (min-width: 769px) {
+            .add-to-cart {
+                background-color: var(--primary);
+                color: white;
+                border: none;
+                padding: 8px 16px; /* تصغير الحجم على الكمبيوتر */
+                border-radius: 50px;
+                font-weight: 800;
+                cursor: pointer;
+                transition: all 0.3s;
+                font-size: 0.85rem; /* تصغير الخط قليلاً */
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .add-to-cart {
+                background-color: var(--primary);
+                color: white;
+                border: none;
+                padding: 12px 25px;
+                border-radius: 50px;
+                font-weight: 800;
+                cursor: pointer;
+                transition: all 0.3s;
+                font-size: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+        }
+        
+        .add-to-cart:hover {
+            background-color: #a30000;
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.2);
+        }
+        
+        .add-to-cart:active {
+            transform: scale(0.98);
+        }
+        
+        /* سلة الطلب محسنة للجوال */
+        .cart-section {
+            background-color: var(--light);
+            padding: 80px 0;
+            margin-bottom: 80px;
+        }
+        
+        .cart-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        @media (max-width: 768px) {
+            .cart-container {
+                padding: 20px;
+                margin: 0 15px;
+            }
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .cart-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .cart-title i {
+            color: var(--primary);
+        }
+        
+        /* زر تفريغ السلة محسن */
+        .clear-cart {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: none;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .clear-cart:hover {
+            background-color: #f5c6cb;
+            transform: translateY(-2px);
+        }
+        
+        .cart-items {
+            margin-bottom: 30px;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .cart-items::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s;
+        }
+        
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        
+        /* تحسين عرض السلة على الجوال */
+        @media (max-width: 768px) {
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            
+            .cart-item-controls {
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+        
+        .cart-item-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .cart-item-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8f8f8;
+            border-radius: 50px;
+            padding: 5px 12px;
+        }
+        
+        .cart-quantity-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: white;
+            border: 1px solid #ddd;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .remove-item {
+            color: #dc3545;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .remove-item:hover {
+            background-color: rgba(220, 53, 69, 0.1);
+        }
+        
+        .cart-summary {
+            border-top: 2px solid #eee;
+            padding-top: 25px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .total {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            padding-top: 15px;
+            border-top: 2px dashed #eee;
+        }
+        
+        .whatsapp-order-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--whatsapp);
+            color: white;
+            border: none;
+            padding: 20px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border-radius: var(--radius);
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp-order-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        .whatsapp-order-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        /* قسم المعلومات محسن */
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        @media (max-width: 768px) {
+            .info-section {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+        
+        .info-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+        
+        .info-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* قسم العروض */
+        .offers-section {
+            background: linear-gradient(135deg, #fdf6e3 0%, #f8f3e6 100%);
+            padding: 80px 0;
+            margin-bottom: 80px;
+            border-radius: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .offers-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 167, 106, 0.1) 0%, transparent 70%);
+        }
+        
+        .offer-card {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            border: 3px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .offer-badge {
+            position: absolute;
+            top: 20px;
+            left: -30px;
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 40px;
+            transform: rotate(-45deg);
+            font-weight: 800;
+            font-size: 0.9rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        
+        .offer-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .offer-description {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .offer-price {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        
+        .offer-price del {
+            font-size: 1.5rem;
+            color: #999;
+            margin-left: 10px;
+        }
+        
+        /* ===========================================
+           التعديل 4: إضافة عرض "صينية الوحش"
+           =========================================== */
+        .offer-card.monster-tray {
+            background: linear-gradient(135deg, #f5b971 0%, #e67e22 100%);
+            border: 3px solid #d35400;
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.3);
+        }
+        
+        .offer-card.monster-tray .offer-title {
+            color: #2c3e50;
+            font-size: 2rem;
+        }
+        
+        .offer-card.monster-tray .offer-description {
+            color: #34495e;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .offer-card.monster-tray .offer-price {
+            color: #c0392b;
+            font-size: 2.8rem;
+        }
+        
+        .offer-card.monster-tray .offer-badge {
+            background-color: #e74c3c;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        /* قسم تعليقات العملاء */
+        .reviews-section {
+            background-color: #f9f9f9;
+            padding: 80px 0;
+            margin-bottom: 80px;
+        }
+        
+        .reviews-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .review-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .review-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border-right: 5px solid var(--primary);
+        }
+        
+        .review-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-left: 15px;
+        }
+        
+        .review-info h4 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .review-stars {
+            color: var(--secondary);
+            font-size: 1rem;
+        }
+        
+        .review-text {
+            color: #555;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        
+        /* الفوتر محسن */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+        
+        .footer-logo h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        /* تحسين الخط الأحمر تحت عناوين الفوتر */
+        .footer-links h4, .footer-contact h4 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 10px;
+            display: inline-block; /* الخط الأحمر بطول الكلمة فقط */
+        }
+        
+        .footer-links h4::after, .footer-contact h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%; /* التعديل هنا - الخط بطول الكلمة */
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateX(-5px);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+        
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-item a:hover {
+            color: var(--secondary);
+        }
+        
+        /* ===========================================
+           التعديل 5: تعديل حجم أزرار الاتصال في قسم "اتصل بنا"
+           =========================================== */
+        .contact-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .call-button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 28px !important; /* حجم أكبر قليلاً */
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1rem !important; /* حجم خط أكبر */
+            box-shadow: 0 4px 10px rgba(139, 0, 0, 0.2);
+            min-width: 180px; /* عرض مناسب */
+            text-align: center;
+        }
+        
+        .call-button:hover {
+            background-color: #a30000;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(139, 0, 0, 0.3);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* زر واتساب العائم */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 65px;
+            height: 65px;
+            background-color: var(--whatsapp);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            text-decoration: none;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+        }
+        
+        .whatsapp-float:active {
+            transform: scale(0.95);
+        }
+        
+        /* زر العودة للأعلى */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            left: 25px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+            z-index: 999;
+            text-decoration: none;
+            transition: all 0.3s;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .back-to-top:hover {
+            background-color: #a30000;
+            transform: translateY(-5px);
+        }
+        
+        /* نوتيفيكيشن */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 15px 25px;
+            background-color: var(--success);
+            color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 10000;
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            max-width: 300px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification i {
+            font-size: 1.2rem;
+        }
+        
+        /* تحسينات للجوال */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+            }
+            
+            .hero {
+                padding: 150px 15px 80px;
+                background-attachment: scroll;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.8rem;
+                bottom: 20px;
+                left: 20px;
+            }
+            
+            .back-to-top {
+                width: 45px;
+                height: 45px;
+                bottom: 90px;
+                left: 20px;
+            }
+            
+            .info-card {
+                padding: 20px;
+            }
+            
+            .review-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .call-button {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1rem;
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .category-btn {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+            
+            .item-controls {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+            
+            .quantity-controls {
+                justify-content: center;
+            }
+            
+            .add-to-cart {
+                justify-content: center;
+            }
+        }
+        
+        /* تحسينات للتحديد */
+        ::selection {
+            background-color: rgba(139, 0, 0, 0.3);
+            color: var(--dark);
+        }
+        
+        /* تحسينات للتركيز */
+        :focus {
+            outline: 3px solid rgba(139, 0, 0, 0.3);
+            outline-offset: 2px;
+        }
+        
+        /* تحسينات للأزرار */
+        button, .cta-button, .add-to-cart, .whatsapp-order-btn {
+            -webkit-tap-highlight-color: rgba(139, 0, 0, 0.3);
+        }
+        /* تحسين القائمة المتنقلة مع الأيقونات */
+.mobile-nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 1.2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s;
+    margin-bottom: 8px;
+    border-right: 4px solid transparent;
+}
+
+.mobile-nav-links a i {
+    width: 25px;
+    text-align: center;
+    margin-left: 15px;
+    font-size: 1.3rem;
+    color: var(--primary);
+    transition: all 0.3s;
+}
+
+.mobile-nav-links a:hover, 
+.mobile-nav-links a.active {
+    background-color: rgba(139, 0, 0, 0.08);
+    color: var(--primary);
+    border-right-color: var(--primary);
+    transform: translateX(-5px);
+}
+
+.mobile-nav-links a:hover i, 
+.mobile-nav-links a.active i {
+    color: var(--primary);
+    transform: scale(1.2);
+}
+
+/* تحسين شعار القائمة المتنقلة */
+.mobile-nav-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.mobile-nav-logo {
+    font-size: 2rem;
+    color: var(--primary);
+}
+
+.mobile-nav-header h3 {
+    font-size: 1.3rem;
+    color: var(--dark);
+}
+
+.mobile-nav-header p {
+    font-size: 0.9rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+    </style>
+</head>
+<body>
+    <!-- إشعار -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">تمت الإضافة إلى السلة بنجاح!</span>
+    </div>
+    
+    <!-- زر واتساب العائم -->
+    <a href="https://wa.me/201201127774?text=مرحباً، أريد طلب من مطعم سي عضمه" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- زر العودة للأعلى -->
+    <a href="#home" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+    
+    <!-- الهيدر -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#home" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>مطعم سي عضمه</h1>
+                        <p>أطيب المشويات على الفحم</p>
+                    </div>
+                </a>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <nav class="desktop-nav">
+                    <ul class="nav-links">
+                        <li><a href="#home" class="active">الرئيسية</a></li>
+                        <li><a href="#menu">قائمة الطعام</a></li>
+                        <li><a href="#offers">العروض</a></li>
+                        <li><a href="#reviews">تعليقات</a></li>
+                        <li><a href="#order">اطلب الآن</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+ <!-- القائمة المتنقلة -->
+<div class="overlay" id="overlay"></div>
+<div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-header">
+        <div class="mobile-nav-logo">
+            <i class="fas fa-fire"></i>
+        </div>
+        <div>
+            <h3>مطعم سي عضمه</h3>
+            <p>أطيب المشويات على الفحم</p>
+        </div>
+    </div>
+    
+    <ul class="mobile-nav-links">
+        <li><a href="#home" class="active">
+            <i class="fas fa-home"></i> الرئيسية
+        </a></li>
+        <li><a href="#menu">
+            <i class="fas fa-utensils"></i> قائمة الطعام
+        </a></li>
+        <li><a href="#offers">
+            <i class="fas fa-tag"></i> العروض
+        </a></li>
+        <li><a href="#reviews">
+            <i class="fas fa-comments"></i> تعليقات
+        </a></li>
+        <li><a href="#order">
+            <i class="fas fa-shopping-cart"></i> اطلب الآن
+        </a></li>
+        <li><a href="#contact">
+            <i class="fas fa-phone-alt"></i> اتصل بنا
+        </a></li>
+    </ul>
+    
+    <!-- إضافة معلومات الاتصال في القائمة الجانبية للجوال -->
+    <div style="padding: 20px; margin-top: 20px; border-top: 1px solid #eee;">
+        <h4 style="color: var(--primary); margin-bottom: 15px; font-size: 1.1rem;">
+            <i class="fas fa-headset"></i> للطلبات السريعة
+        </h4>
+        <div style="display: flex; gap: 10px; flex-direction: column;">
+            <a href="tel:01212389545" style="display: flex; align-items: center; gap: 10px; 
+               background: rgba(139, 0, 0, 0.1); padding: 12px; border-radius: 8px; 
+               color: var(--primary); text-decoration: none; font-weight: bold;">
+                <i class="fas fa-phone"></i> 01212389545
+            </a>
+            <a href="tel:01201127774" style="display: flex; align-items: center; gap: 10px; 
+               background: rgba(139, 0, 0, 0.1); padding: 12px; border-radius: 8px; 
+               color: var(--primary); text-decoration: none; font-weight: bold;">
+                <i class="fas fa-phone"></i> 01201127774
+            </a>
+        </div>
+    </div>
+</div>
+    
+    <!-- قسم الهيرو -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-in-up">
+                <h2>سي عضمه .. للمشويات</h2>
+              <p>
+مشويات على الفحم بطعم مختلف، جودة عالية، وتتبيلة مخصوصة تم إعدادها بعناية لتقديم تجربة متكاملة في كل وجبة. نلتزم بأعلى معايير الجودة في الاختيار والتحضير، لأن التميز الحقيقي يبدأ من التفاصيل.
+</p>
+                <a href="#order" class="cta-button pulse">
+                    <i class="fas fa-shopping-cart"></i> ابدأ الطلب الآن
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم القائمة -->
+    <section class="container" id="menu">
+        <div style="text-align: center;">
+            <h2 class="section-title fade-in-up">قائمة الطعام</h2>
+        </div>
+        
+        <div class="menu-categories">
+            <button class="category-btn active" data-category="all">الكل</button>
+            <button class="category-btn" data-category="sandwiches">سندوتشات</button>
+            <button class="category-btn" data-category="grills">مشويات</button>
+            <button class="category-btn" data-category="sides">أطباق جانبية</button>
+            <button class="category-btn" data-category="meals">وجبات كاملة</button>
+        </div>
+        
+        <div class="menu-items" id="menuItems">
+            <!-- سيتم ملء هذا القسم بالجافاسكريبت -->
+        </div>
+    </section>
+    
+    <!-- قسم العروض -->
+    <section class="offers-section" id="offers">
+        <div class="container">
+            <div style="text-align: center;">
+                <h2 class="section-title fade-in-up" style="color: var(--dark);">عروض خاصة</h2>
+            </div>
+
+            <!-- ===========================================
+                 التعديل 4: إضافة عرض "صينية الوحش"
+                 =========================================== -->
+            <div class="offer-card monster-tray fade-in-up">
+                <div class="offer-badge">عرض مميز</div>
+                <h3 class="offer-title">صينية الوحش</h3>
+                <p class="offer-description">
+                    صينية متكاملة تحتوي على: كفتة، فراخ مشوية، أرز، سلطات، طحينة، عيش
+                </p>
+                <div class="offer-price">
+                    <span>800 ج.م</span>
+                    <del>1000 ج.م</del>
+                </div>
+                <button class="cta-button"
+                    onclick="addOfferToCart('صينية الوحش', 800)">
+                    أضف العرض للسلة
+                </button>
+            </div>
+
+            <!-- عرض العائلة الكبيرة -->
+            <div class="offer-card fade-in-up">
+                <div class="offer-badge">عرض محدود</div>
+                <h3 class="offer-title">عرض العائلة الكبيرة</h3>
+                <p class="offer-description">
+                    وجبة كاملة لعائلة مكونة من 4 أشخاص تشمل جميع أنواع المشويات
+                    مع الأرز والسلطات والمشروبات
+                </p>
+                <div class="offer-price">
+                    <span>600 ج.م</span>
+                    <del>750 ج.م</del>
+                </div>
+                <button class="cta-button"
+                    onclick="addOfferToCart('عرض العائلة الكبيرة', 600)">
+                    أضف العرض للسلة
+                </button>
+            </div>
+
+            <!-- عرض شوي الفرخة -->
+            <div class="offer-card fade-in-up">
+                <div class="offer-badge">عرض خاص</div>
+                <h3 class="offer-title">شوي الفرخة</h3>
+                <p class="offer-description">
+                    تتبيل الفرخة بتتبيلة خاصة + تقطيعها + شويها على الفحم
+                </p>
+                <div class="offer-price">
+                    <span>20 ج.م</span>
+                    <del>30 ج.م</del>
+                </div>
+                <button class="cta-button"
+                    onclick="addOfferToCart('شوي الفرخة', 20)">
+                    أضف العرض للسلة
+                </button>
+            </div>
+
+        </div>
+    </section>
+    
+    <!-- قسم تعليقات العملاء -->
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <div style="text-align: center;">
+                <h2 class="section-title fade-in-up">تعليقات العملاء</h2>
+            </div>
+            
+            <div class="reviews-container">
+                <div class="review-cards">
+                    <!-- تعليق 1 -->
+                    <div class="review-card fade-in-left">
+                        <div class="review-header">
+                            <div class="review-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="review-info">
+                                <h4>أحمد محمد</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                     <p class="review-text">
+    بصراحة من أحسن المطاعم اللي جربتها! الأكل طعمه حكاية وجودته باينة من أول لقمة. الكفتة مشوية مظبوط والطعم ثابت كل مرة. التوصيل سريع جداً والأكل وصل سخن كأنه طالع حالاً من على الشواية.
+</p>
+                    </div>
+                    
+                    <!-- تعليق 2 -->
+                    <div class="review-card fade-in-up">
+                        <div class="review-header">
+                            <div class="review-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="review-info">
+                                <h4>سارة محمود</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                       <p class="review-text">
+    الأكل جميل جداً والطعم مظبوط على الآخر. الحواوشي طري ومليان والعيش سخن. التوصيل جالي في وقت قياسي والأكل كان سخن ونضيف ومتغلف كويس. تجربة محترمة بصراحة.
+</p>
+                    </div>
+                    
+                    <!-- تعليق 3 -->
+                    <div class="review-card fade-in-right">
+                        <div class="review-header">
+                            <div class="review-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="review-info">
+                                <h4>محمد علي</h4>
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">
+    جودة عالية وطعم ثابت كل مرة نطلب. الفراخ والكفتة مستواهم ممتاز والتتبيلة مظبوطة. التوصيل سريع والأكل دايماً بيوصل سخن، وده أهم حاجة بالنسبة لي. أكيد مش آخر مرة نطلب.
+</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم سلة الطلب -->
+    <section class="cart-section" id="order">
+        <div class="container">
+            <div class="cart-container fade-in-up">
+                <div class="cart-header">
+                    <h3 class="cart-title">
+                        <i class="fas fa-shopping-basket"></i> سلة طلباتك
+                    </h3>
+                    <button class="clear-cart" id="clearCart">
+                        <i class="fas fa-trash-alt"></i> تفريغ السلة
+                    </button>
+                </div>
+                
+                <div class="cart-items" id="cartItems">
+                    <p id="emptyCartMessage" style="text-align: center; color: #888; padding: 40px 20px;">
+                        <i class="fas fa-shopping-basket" style="font-size: 3rem; margin-bottom: 15px; display: block; color: #ccc;"></i>
+                        سلة الطلبات فارغة. قم بإضافة بعض الأصناف من القائمة أعلاه.
+                    </p>
+                </div>
+                
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>الإجمالي:</span>
+                        <span id="subtotal">0 ج.م</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>رسوم التوصيل:</span>
+                        <span id="delivery">10 ج.م</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>المجموع الكلي:</span>
+                        <span id="total">10 ج.م</span>
+                    </div>
+                    
+                    <button class="whatsapp-order-btn" id="whatsappOrderBtn">
+                        <i class="fab fa-whatsapp"></i> إرسال الطلب واتس اب
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم المعلومات -->
+    <section class="container" id="contact">
+        <div style="text-align: center;">
+            <h2 class="section-title fade-in-up">معلومات التواصل</h2>
+        </div>
+        
+        <div class="info-section">
+            <div class="info-card fade-in-left">
+                <div class="info-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>عنوان المطعم</h3>
+                <p>الكفر – بجوار صيدليه ابو صالحه – شبشير الحصه</p>
+                <p style="margin-top: 10px; color: var(--primary); font-weight: 600;">التوصيل لجميع أنحاء المدينة</p>
+            </div>
+            
+            <div class="info-card fade-in-up">
+                <div class="info-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>ساعات العمل</h3>
+                <p>يومياً من 1 ظهراً حتى 2 بعد منتصف الليل</p>
+                <p style="margin-top: 10px; color: var(--primary); font-weight: 600;">طلبات التوصيل حتى 2 صباحاً</p>
+            </div>
+            
+            <div class="info-card fade-in-right">
+                <div class="info-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>اتصل بنا</h3>
+                <div class="contact-buttons">
+                    <a href="tel:01212389545" class="call-button">
+                        <i class="fas fa-phone"></i> 01212389545
+                    </a>
+                    <a href="tel:01201127774" class="call-button">
+                        <i class="fas fa-phone"></i> 01201127774
+                    </a>
+                </div>
+                <p style="margin-top: 15px; color: var(--primary); font-weight: 600;">الواتساب متاح 24 ساعة</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>مطعم سي عضمه</h3>
+                    <p>أطيب المشويات على الفحم جودة وطعم لا مثيل لهما.</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-snapchat-ghost"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="#menu"><i class="fas fa-utensils"></i> قائمة الطعام</a></li>
+                        <li><a href="#offers"><i class="fas fa-tag"></i> العروض</a></li>
+                        <li><a href="#reviews"><i class="fas fa-comments"></i> تعليقات</a></li>
+                        <li><a href="#order"><i class="fas fa-shopping-cart"></i> اطلب الآن</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>تواصل معنا</h4>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>الكفر – بجوار صيدليه ابو صالحه – شبشير الحصه</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div style="display: flex; flex-direction: column; gap: 5px;">
+                            <a href="tel:01201127774" style="color: white;">01201127774</a>
+                            <a href="tel:01212389545" style="color: white;">01212389545</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>SiAdmaa1@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2026 مطعم سي عضمه للمشويات</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات القائمة - معدلة حسب الفئات الجديدة
+        let menuData = [
+            // ===== سندوتشات =====
+            {
+                id: 1,
+                name: "سندوتش كفتة",
+                category: "sandwiches",
+                price: 15,
+                description: "سندوتش كفتة بلدي مشوي على الفحم",
+                image: "https://iili.io/fkThbWl.jpg",
+                popular: true
+            },
+            {
+                id: 2,
+                name: "سندوتش حواوشي",
+                category: "sandwiches",
+                price: 15,
+                description: "حواوشي بلدي طازة في عيش سخن",
+                image: "https://iili.io/fkIbnmG.jpg"
+            },
+            {
+                id: 3,
+                name: "سندوتش كبدة",
+                category: "sandwiches",
+                price: 15,
+                description: "كبدة بلدي متشوحة بتتبيلة خاصة",
+                image: "https://iili.io/fkTujiQ.jpg"
+            },
+            {
+                id: 4,
+                name: "حواوشي موتزريلا",
+                category: "sandwiches",
+                price: 25,
+                description: "حواوشي بلدي محشي موتزريلا سايحة",
+                image: "https://iili.io/fkTXNj4.jpg",
+                popular: true
+            },
+
+            // ===== مشويات =====
+            {
+                id: 5,
+                name: "نص فرخة مشوية",
+                category: "grills",
+                price: 120,
+                description: "نص فرخة مشوية على الفحم بتتبيلة خاصة",
+                image: "https://iili.io/fkTKZ1s.webp"
+            },
+            {
+                id: 6,
+                name: "ربع فرخة مشوية",
+                category: "grills",
+                price: 75,
+                description: "ربع فرخة مشوية على الفحم",
+                image: "https://iili.io/fkTqqMX.jpg"
+            },
+            {
+                id: 7,
+                name: "فرخة كاملة مشوية",
+                category: "grills",
+                price: 240,
+                description: "فرخة كاملة مشوية على الفحم",
+                image: "https://iili.io/fkIDpea.jpg",
+                popular: true
+            },
+
+            // ===== أطباق جانبية =====
+            {
+                id: 8,
+                name: "طبق أرز بسمتي",
+                category: "sides",
+                price: 40,
+                description: "أرز بسمتي أبيض مفلفل",
+                image: "https://iili.io/fkTuhWx.jpg"
+            },
+            {
+                id: 9,
+                name: "بطاطس مقلية",
+                category: "sides",
+                price: 20,
+                description: "بطاطس مقلية مقرمشة",
+                image: "https://iili.io/fkTuGRe.jpg"
+            },
+
+            // ===== وجبات كاملة =====
+ 
+            {
+                id: 10,
+                name: "نص كيلو كفتة",
+                category: "meals",
+                price: 120,
+                description: "نص كيلو كفتة بلدي مشوية",
+                image: "https://iili.io/fkT2FJ2.jpg"
+            },
+            {
+                id: 11,
+                name: "كيلو كفتة",
+                category: "meals",
+                price: 220,
+                description: "كيلو كفتة بلدي مشوية على الفحم",
+                image: "https://iili.io/fkIDm5g.jpg",
+                popular: true
+            }
+        ];
+
+        // سلة الطلبات
+        let cart = JSON.parse(localStorage.getItem('si3dma_cart')) || [];
+        const deliveryFee = 10;
+
+        // عناصر DOM
+        const menuItemsContainer = document.getElementById('menuItems');
+        const cartItemsContainer = document.getElementById('cartItems');
+        const emptyCartMessage = document.getElementById('emptyCartMessage');
+        const subtotalElement = document.getElementById('subtotal');
+        const deliveryElement = document.getElementById('delivery');
+        const totalElement = document.getElementById('total');
+        const clearCartBtn = document.getElementById('clearCart');
+        const whatsappOrderBtn = document.getElementById('whatsappOrderBtn');
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const overlay = document.getElementById('overlay');
+        const header = document.getElementById('header');
+        const backToTop = document.getElementById('backToTop');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+
+        // إظهار الإشعار
+        function showNotification(message, type = 'success') {
+            notificationText.textContent = message;
+            notification.style.backgroundColor = type === 'success' ? 'var(--success)' : type === 'error' ? '#dc3545' : '#ffc107';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // تهيئة القائمة
+        function initMenu() {
+            menuItemsContainer.innerHTML = '';
+            
+            menuData.forEach(item => {
+                const menuItemElement = document.createElement('div');
+                menuItemElement.className = 'menu-item';
+                menuItemElement.dataset.category = item.category;
+                
+                const badge = item.popular ? '<div class="item-badge">الأكثر طلباً</div>' : '';
+                
+                menuItemElement.innerHTML = `
+                    <div class="item-image" style="background-image: url('${item.image}');">
+                        ${badge}
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3 class="item-name">${item.name}</h3>
+                            <span class="item-price">${item.price} ج.م</span>
+                        </div>
+                        <p class="item-desc">${item.description}</p>
+                        <div class="item-controls">
+                            <div class="quantity-controls">
+                                <button class="quantity-btn decrease touch-action" data-id="${item.id}">-</button>
+                                <span class="quantity" data-id="${item.id}">0</span>
+                                <button class="quantity-btn increase touch-action" data-id="${item.id}">+</button>
+                            </div>
+                            <button class="add-to-cart touch-action" data-id="${item.id}">
+                                <i class="fas fa-cart-plus"></i> أضف للسلة
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                menuItemsContainer.appendChild(menuItemElement);
+            });
+            
+            // إضافة أحداث للأزرار
+            document.querySelectorAll('.increase').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    increaseQuantity(id);
+                });
+            });
+            
+            document.querySelectorAll('.decrease').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    decreaseQuantity(id);
+                });
+            });
+            
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    addToCart(id);
+                });
+            });
+            
+            // إظهار العنوانات مع انيميشن
+            setTimeout(() => {
+                document.querySelectorAll('.menu-item').forEach((item, index) => {
+                    setTimeout(() => {
+                        item.classList.add('visible');
+                    }, index * 100);
+                });
+            }, 300);
+        }
+
+        // زيادة الكمية
+        function increaseQuantity(id) {
+            const item = menuData.find(item => item.id === id);
+            const quantityElement = document.querySelector(`.quantity[data-id="${id}"]`);
+            let quantity = parseInt(quantityElement.textContent);
+            quantity++;
+            quantityElement.textContent = quantity;
+        }
+
+        // تقليل الكمية
+        function decreaseQuantity(id) {
+            const quantityElement = document.querySelector(`.quantity[data-id="${id}"]`);
+            let quantity = parseInt(quantityElement.textContent);
+            if (quantity > 0) {
+                quantity--;
+                quantityElement.textContent = quantity;
+            }
+        }
+
+        // إضافة إلى السلة
+        function addToCart(id) {
+            const quantityElement = document.querySelector(`.quantity[data-id="${id}"]`);
+            let quantity = parseInt(quantityElement.textContent);
+            
+            if (quantity === 0) {
+                showNotification('الرجاء تحديد كمية أكبر من الصفر', 'error');
+                return;
+            }
+            
+            const item = menuData.find(item => item.id === id);
+            const existingItemIndex = cart.findIndex(item => item.id === id);
+            
+            if (existingItemIndex !== -1) {
+                cart[existingItemIndex].quantity += quantity;
+            } else {
+                cart.push({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    quantity: quantity
+                });
+            }
+            
+            // إعادة تعيين الكمية في القائمة
+            quantityElement.textContent = 0;
+            
+            updateCart();
+            showNotification(`تم إضافة ${quantity} من ${item.name} إلى السلة`);
+            saveCart();
+            
+            // اهتزاز زر السلة
+            const cartBtn = document.querySelector(`.add-to-cart[data-id="${id}"]`);
+            cartBtn.classList.add('pulse');
+            setTimeout(() => cartBtn.classList.remove('pulse'), 1000);
+        }
+
+        // إضافة عرض إلى السلة
+        function addOfferToCart(name, price) {
+            cart.push({
+                id: Date.now(),
+                name: name,
+                price: price,
+                quantity: 1
+            });
+            
+            updateCart();
+            showNotification(`تم إضافة ${name} إلى السلة`);
+            saveCart();
+            
+            // التمرير إلى قسم السلة
+            document.querySelector('#order').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // تحديث السلة
+        function updateCart() {
+            // تحديث واجهة السلة
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                // تصحيح مشكلة المجموع عند تفريغ السلة
+                subtotalElement.textContent = '0 ج.م';
+                deliveryElement.textContent = '10 ج.م';
+                totalElement.textContent = '10 ج.م';
+            } else {
+                emptyCartMessage.style.display = 'none';
+                
+                let subtotal = 0;
+                let hasChickenOffer = false;
+                
+                cart.forEach(item => {
+                    subtotal += item.price * item.quantity;
+                    
+                    // التحقق من وجود عرض شوي الفرخة
+                    if (item.name === 'شوي الفرخة') {
+                        hasChickenOffer = true;
+                    }
+                    
+                    const cartItemElement = document.createElement('div');
+                    cartItemElement.className = 'cart-item';
+                    cartItemElement.innerHTML = `
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <span class="cart-item-price">${item.price} ج.م</span>
+                        </div>
+                        <div class="cart-item-controls">
+                            <div class="cart-quantity">
+                                <button class="cart-quantity-btn decrease-cart" data-id="${item.id}">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="cart-quantity-btn increase-cart" data-id="${item.id}">+</button>
+                            </div>
+                            <span style="font-weight: bold; min-width: 80px; text-align: center;">${item.price * item.quantity} ج.م</span>
+                            <button class="remove-item touch-action" data-id="${item.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    
+                    cartItemsContainer.appendChild(cartItemElement);
+                });
+                
+                // إضافة أحداث لأزرار الحذف والكمية
+                document.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = parseInt(btn.dataset.id);
+                        removeFromCart(id);
+                    });
+                });
+                
+                document.querySelectorAll('.decrease-cart').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = parseInt(btn.dataset.id);
+                        decreaseCartQuantity(id);
+                    });
+                });
+                
+                document.querySelectorAll('.increase-cart').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = parseInt(btn.dataset.id);
+                        increaseCartQuantity(id);
+                    });
+                });
+                
+                // حساب الرسوم بناء على العرض
+                const delivery = hasChickenOffer ? 0 : deliveryFee;
+                const total = subtotal + delivery;
+                
+                subtotalElement.textContent = `${subtotal} ج.م`;
+                deliveryElement.textContent = hasChickenOffer ? '0 ج.م (مجاناً مع العرض)' : `${delivery} ج.م`;
+                totalElement.textContent = `${total} ج.م`;
+            }
+            
+            // تحديث العداد في الهيدر
+            updateCartCount();
+        }
+
+        // تحديث عداد السلة
+        function updateCartCount() {
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountElement = document.querySelector('.cart-count');
+            
+            if (cartCount > 0) {
+                if (!cartCountElement) {
+                    const countBadge = document.createElement('span');
+                    countBadge.className = 'cart-count';
+                    countBadge.style.cssText = `
+                        position: absolute;
+                        top: -5px;
+                        left: -5px;
+                        background-color: var(--primary);
+                        color: white;
+                        border-radius: 50%;
+                        width: 22px;
+                        height: 22px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 0.8rem;
+                        font-weight: bold;
+                    `;
+                    countBadge.textContent = cartCount;
+                    
+                    const cartIcon = document.querySelector('.fa-shopping-basket');
+                    if (cartIcon) {
+                        cartIcon.parentElement.style.position = 'relative';
+                        cartIcon.parentElement.appendChild(countBadge);
+                    }
+                } else {
+                    cartCountElement.textContent = cartCount;
+                }
+            } else if (cartCountElement) {
+                cartCountElement.remove();
+            }
+        }
+
+        // تقليل كمية في السلة
+        function decreaseCartQuantity(id) {
+            const itemIndex = cart.findIndex(item => item.id === id);
+            if (itemIndex !== -1) {
+                if (cart[itemIndex].quantity > 1) {
+                    cart[itemIndex].quantity--;
+                } else {
+                    cart.splice(itemIndex, 1);
+                }
+                updateCart();
+                saveCart();
+            }
+        }
+
+        // زيادة كمية في السلة
+        function increaseCartQuantity(id) {
+            const itemIndex = cart.findIndex(item => item.id === id);
+            if (itemIndex !== -1) {
+                cart[itemIndex].quantity++;
+                updateCart();
+                saveCart();
+            }
+        }
+
+        // إزالة من السلة
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+            saveCart();
+            showNotification('تم إزالة الصنف من السلة');
+        }
+
+        // تفريغ السلة مع تأكيد محسن
+        clearCartBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                showNotification('السلة فارغة بالفعل', 'error');
+                return;
+            }
+            
+            // رسالة تأكيد منبثقة احترافية
+            const confirmMessage = `
+                <div style="text-align: center; padding: 20px;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #ffc107; margin-bottom: 15px;"></i>
+                    <h3 style="margin-bottom: 10px;">هل أنت متأكد من تفريغ سلة الطلبات؟</h3>
+                    <p style="color: #666; margin-bottom: 20px;">سيتم حذف جميع الأصناف من سلة الطلبات</p>
+                    <div style="display: flex; gap: 10px; justify-content: center;">
+                        <button id="confirmClear" style="background: #dc3545; color: white; border: none; padding: 10px 25px; border-radius: 5px; cursor: pointer; font-weight: bold;">نعم، تفريغ</button>
+                        <button id="cancelClear" style="background: #6c757d; color: white; border: none; padding: 10px 25px; border-radius: 5px; cursor: pointer; font-weight: bold;">إلغاء</button>
+                    </div>
+                </div>
+            `;
+            
+            // إنشاء مودال للتأكيد
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+            `;
+            
+            const modalContent = document.createElement('div');
+            modalContent.style.cssText = `
+                background: white;
+                border-radius: 10px;
+                padding: 20px;
+                max-width: 400px;
+                width: 90%;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            `;
+            
+            modalContent.innerHTML = confirmMessage;
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+            
+            // أحداث الأزرار
+            document.getElementById('confirmClear').addEventListener('click', () => {
+                cart = [];
+                updateCart();
+                saveCart();
+                showNotification('تم تفريغ السلة بنجاح');
+                document.body.removeChild(modal);
+            });
+            
+            document.getElementById('cancelClear').addEventListener('click', () => {
+                document.body.removeChild(modal);
+            });
+            
+            // إغلاق المودال عند النقر خارج المحتوى
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+        });
+
+        // حفظ السلة في localStorage
+        function saveCart() {
+            localStorage.setItem('si3dma_cart', JSON.stringify(cart));
+        }
+
+        // تصفية القائمة حسب التصنيف
+        categoryButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // إزالة النشط من جميع الأزرار
+                categoryButtons.forEach(b => b.classList.remove('active'));
+                // إضافة النشط للزر المضغوط
+                btn.classList.add('active');
+                
+                const category = btn.dataset.category;
+                const menuItems = document.querySelectorAll('.menu-item');
+                
+                menuItems.forEach(item => {
+                    if (category === 'all' || item.dataset.category === category) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.classList.add('visible');
+                        }, 100);
+                    } else {
+                        item.classList.remove('visible');
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // إرسال الطلب عبر واتساب
+        whatsappOrderBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                showNotification('السلة فارغة. الرجاء إضافة بعض الأصناف أولاً.', 'error');
+                return;
+            }
+            
+            let message = "مرحباً، أريد طلب التالي من مطعم 'سي عضمه':\n\n";
+            
+            cart.forEach(item => {
+                message += `- ${item.name}: ${item.quantity} × ${item.price} ج.م = ${item.quantity * item.price} ج.م\n`;
+            });
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const hasChickenOffer = cart.some(item => item.name === 'شوي الفرخة');
+            const delivery = hasChickenOffer ? 0 : deliveryFee;
+            const total = subtotal + delivery;
+            
+            message += `\nإجمالي الطلب: ${subtotal} ج.م`;
+            message += `\nرسوم التوصيل: ${delivery} ج.م`;
+            message += `\nالمجموع الكلي: ${total} ج.م\n\n`;
+            message += "الاسم: \n";
+            message += "العنوان: \n";
+            message += "الهاتف: \n\n";
+            message += "ملاحظات (اختياري): ";
+            
+            const phoneNumber = "201201127774";
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+            
+            // تفريغ السلة بعد الإرسال
+            setTimeout(() => {
+                cart = [];
+                updateCart();
+                saveCart();
+                showNotification('تم إرسال طلبك بنجاح! سنتواصل معك قريباً.');
+            }, 1000);
+        });
+
+        // القائمة المتنقلة
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuBtn.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : 'auto';
+        });
+
+        // إغلاق القائمة عند النقر على رابط
+        document.querySelectorAll('.mobile-nav-links a, .nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuBtn.classList.remove('active');
+                mobileNav.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                
+                // تحديث الروابط النشطة
+                document.querySelectorAll('nav a, .mobile-nav-links a').forEach(a => a.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // إغلاق القائمة عند النقر على الـ overlay
+        overlay.addEventListener('click', () => {
+            mobileMenuBtn.classList.remove('active');
+            mobileNav.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // التمرير السلس للروابط
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // إظهار/إخفاء زر العودة للأعلى
+        window.addEventListener('scroll', () => {
+            // تأثير الهيدر عند التمرير
+            if (window.scrollY > 100) {
+                header.classList.add('header-scrolled');
+                backToTop.classList.add('show');
+            } else {
+                header.classList.remove('header-scrolled');
+                backToTop.classList.remove('show');
+            }
+            
+            // إضافة انيميشن للعناصر عند التمرير
+            const elements = document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right');
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translate(0, 0)';
+                }
+            });
+        });
+
+        // تهيئة التطبيق
+        window.addEventListener('DOMContentLoaded', () => {
+            initMenu();
+            updateCart();
+            
+            // تعيين انيميشن للأقسام
+            document.querySelectorAll('.fade-in-up, .fade-in-left, .fade-in-right').forEach(element => {
+                element.style.opacity = '0';
+                element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            });
+            
+            // إضافة انيميشن عند التمرير
+            setTimeout(() => {
+                window.dispatchEvent(new Event('scroll'));
+            }, 100);
+        });
+
+        // منع التحديف المزدوج على الجوال
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+
+        // تحسين الأداء للجوال
+        document.addEventListener('touchstart', function() {}, {passive: true});
+        
+        // تحسين سرعة التحميل
+        window.addEventListener('load', function() {
+            // تحميل الصور بعد تحميل الصفحة
+            const images = document.querySelectorAll('.item-image');
+            images.forEach(img => {
+                const src = img.style.backgroundImage.replace('url("', '').replace('")', '');
+                const image = new Image();
+                image.src = src;
+            });
+        });
+    </script>
+</body>
+</html>
